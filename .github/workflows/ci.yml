@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Run all migrations from an empty database
+        run: |
+          SCHEMA="$RUNNER_TEMP/shouter-schema.rb" bin/rails db:migrate
+          diff -u db/schema.rb "$RUNNER_TEMP/shouter-schema.rb"
+      - run: bin/rails test
+      - run: bundle exec rubocop

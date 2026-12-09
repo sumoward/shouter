@@ -1,0 +1,7 @@
+<h1>Search shouts</h1>
+<% if @search.q.present? %>
+  <p>Results for <strong><%= @search.q %></strong></p>
+  <%= render "shouts/feed", shouts: @search.shouts, empty_message: "No matching shouts." %>
+<% else %>
+  <p>Enter a word or phrase to search text shouts.</p>
+<% end %>

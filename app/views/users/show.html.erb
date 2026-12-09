@@ -1,9 +1,5 @@
 <h1><%= @user.username %></h1>
 
-<% if current_user.can_follow?(@user) %>
-    <%= follow_button @user %>
-<% end %>
+<%= follow_button(@user) unless current_user == @user %>
 
-<ul>
-  <%= render @user.shouts %>
-</ul>
+<%= render "shouts/feed", shouts: @shouts, empty_message: "No shouts yet." %>

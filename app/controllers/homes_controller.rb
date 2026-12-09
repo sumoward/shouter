@@ -1,14 +1,7 @@
 class HomesController < ApplicationController
+  skip_before_action :require_login
 
-  before_filter :check_logged_in_user
   def show
-
-  end
-
-  private
-  def check_logged_in_user
-    if signed_in?
-      redirect_to dashboard_path
-    end
+    redirect_to dashboard_path if current_user
   end
 end

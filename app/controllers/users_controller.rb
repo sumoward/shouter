@@ -1,33 +1,31 @@
-
 class UsersController < ApplicationController
-  skip_before_action :require_login, only: [:new, :create]
+  skip_before_action :require_login, only: %i[new create]
+  rate_limit to: 10, within: 3.minutes, only: :create
 
   def new
     @user = User.new
   end
 
   def create
-    @user = sign_up(user_params)
+    @user = User.new(params.expect(user: %i[email password username]))
 
-    if @user.valid?
+    if @user.save
       sign_in(@user)
-      redirect_to root_path
+      redirect_to dashboard_path
     else
-      render :new
+      render :new, status: :unprocessable_content
     end
+  rescue ActiveRecord::RecordNotUnique
+    @user.errors.add(:email, :taken)
+    render :new, status: :unprocessable_content
   end
 
   def show
     @user = User.find(params[:id])
+    @shouts = @user.shouts.recent.with_content
   end
 
   def index
-    @users = User.all
-  end
-
-  private
-
-  def user_params
-    params.require(:user).permit(:email, :password, :username)
+    @users = User.order(:username, :id)
   end
 end

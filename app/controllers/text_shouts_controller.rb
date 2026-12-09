@@ -1,22 +1,12 @@
 class TextShoutsController < ApplicationController
   def create
-    content = build_content
-    @shout = current_user.shouts.build(content: content)
-    if @shout.save
-      redirect_to dashboard_path
+    text = TextShout.new(params.expect(text_shout: [ :body ]))
+    shout = current_user.shouts.build(content: text)
+
+    if shout.save
+      redirect_to dashboard_path, status: :see_other
     else
-      flash.alert = "Could not shout"
-      redirect_to dashboard_path
+      redirect_to dashboard_path, alert: text.errors.full_messages.to_sentence, status: :see_other
     end
-  end
-
-  private
-
-  def build_content
-    TextShout.new(shout_parameters)
-  end
-
-  def shout_parameters
-    params.require(:text_shout).permit(:body)
   end
 end

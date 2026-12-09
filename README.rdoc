@@ -1,5 +1,0 @@
-== README
-
-Intermediate Ruby on Rails on upcase
-
-https://thoughtbot.com/upcase/intermediate-ruby-on-rails

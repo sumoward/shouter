@@ -1,4 +1,4 @@
-class CreateShouts < ActiveRecord::Migration
+class CreateShouts < ActiveRecord::Migration[4.2]
   def change
     create_table :shouts do |t|
       t.string :body

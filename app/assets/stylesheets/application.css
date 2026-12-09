@@ -1,15 +1,37 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS and SCSS file within this directory, lib/assets/stylesheets, vendor/assets/stylesheets,
- * or any plugin's vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any styles
- * defined in the other CSS/SCSS files in this directory. It is generally better to create a new
- * file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+body {
+    margin: 2rem auto;
+    max-width: 48rem;
+    padding: 0 1rem;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+nav, form, .shout {
+    margin-block: 1rem;
+}
+
+nav, nav form, .dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+nav form {
+    margin: 0;
+}
+
+.shout {
+    padding-block: 0.75rem;
+    border-top: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+.shout img {
+    display: block;
+    max-width: min(100%, 24rem);
+    max-height: 24rem;
+}
+
+.alert {
+    color: #a31b20;
+}

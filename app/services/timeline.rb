@@ -1,22 +1,11 @@
 class Timeline
-
-  extend ActiveModel::Naming
-
   def initialize(user)
     @user = user
   end
 
-  # def to_partial_path
-  #   "timelines/timeline"
-  # end
-
   def shouts
-    Shout.where(user_id: shout_user_ids)
-  end
-
-  private
-
-  def shout_user_ids
-    [@user.id] + @user.followed_user_ids
+    own = Shout.where(user: @user)
+    followed = Shout.where(user_id: @user.followed_users.select(:id))
+    own.or(followed).recent.with_content
   end
 end

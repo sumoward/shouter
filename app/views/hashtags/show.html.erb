@@ -1,5 +1,2 @@
-<h2><%= link_to @search.q, hashtag_path(@search.q) %></h2>
-
-<p><i>(#hashtag search does not work with solr)</i></p>
-
-<%= render @search.shouts %>
+<h1><%= @search.q %></h1>
+<%= render "shouts/feed", shouts: @search.shouts, empty_message: "No shouts use this hashtag yet." %>
