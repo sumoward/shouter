@@ -1,4 +1,4 @@
-class MakeShoutsPolymorphic < ActiveRecord::Migration
+class MakeShoutsPolymorphic < ActiveRecord::Migration[4.2]
   def up
     remove_column :shouts, :body
     add_column :shouts, :content_type, :string

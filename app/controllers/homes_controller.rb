@@ -1,6 +1,6 @@
 class HomesController < ApplicationController
 
-  before_filter :check_logged_in_user
+  before_action :check_logged_in_user
   def show
 
   end
