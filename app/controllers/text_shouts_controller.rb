@@ -5,8 +5,9 @@ class TextShoutsController < ApplicationController
     if @shout.save
       redirect_to dashboard_path
     else
-      flash.alert = content.errors.full_messages.to_sentence.presence || "Could not shout"
-      redirect_to dashboard_path
+      @dashboard = Dashboard.new(current_user, text_shout: content)
+      flash.now.alert = content.errors.full_messages.to_sentence.presence || "Could not shout"
+      render "dashboards/show", status: :unprocessable_content
     end
   end
 

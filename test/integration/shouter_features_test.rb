@@ -94,6 +94,21 @@ class ShouterFeaturesTest < ActionDispatch::IntegrationTest
     assert_select ".shout", text: /#{body}/
   end
 
+  test "an overlong shout keeps the draft and shows what to fix" do
+    sign_in_as users(:alice)
+    draft = "🎉" * (TextShout::MAX_LENGTH + 1)
+
+    assert_no_difference "Shout.count" do
+      post text_shouts_path, params: { text_shout: { body: draft } }
+    end
+
+    assert_response :unprocessable_content
+    assert_select ".alert", text: /maximum is #{TextShout::MAX_LENGTH} characters/
+    assert_select 'input[name="text_shout[body]"]' do |fields|
+      assert_equal draft, fields.first["value"]
+    end
+  end
+
   test "a photo with a mismatched file type or oversized file is rejected" do
     sign_in_as users(:alice)
 
