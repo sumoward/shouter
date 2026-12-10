@@ -1,5 +1,4 @@
 <%= content_tag :div, id: dom_id(shout), class: dom_class(shout) do %>
-    <%= gravatar shout.user %>
     <%= link_to shout.user.username, shout.user %>
     shouted
     <div>

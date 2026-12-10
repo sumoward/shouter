@@ -10,12 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2016_06_28_140513) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_07_000001) do
   create_table "following_relationships", force: :cascade do |t|
-    t.integer "source_id"
-    t.integer "target_id"
+    t.integer "source_id", null: false
+    t.integer "target_id", null: false
+    t.index ["source_id", "target_id"], name: "index_following_relationships_on_source_id_and_target_id", unique: true
     t.index ["source_id"], name: "index_following_relationships_on_source_id"
     t.index ["target_id"], name: "index_following_relationships_on_target_id"
+    t.check_constraint "source_id <> target_id", name: "different_follow_users"
   end
 
   create_table "photo_shouts", force: :cascade do |t|
@@ -48,4 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2016_06_28_140513) do
     t.string "index"
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "following_relationships", "users", column: "source_id"
+  add_foreign_key "following_relationships", "users", column: "target_id"
 end

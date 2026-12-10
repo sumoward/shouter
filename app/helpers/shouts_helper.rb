@@ -1,18 +1,12 @@
-require 'digest/md5'
-
 module ShoutsHelper
-  def gravatar(user, size = 48)
-    digest = Digest::MD5.hexdigest(user.email)
-    image_tag("http://gravatar.com/avatar/#{digest}?s=#{size}")
-  end
-
   def shouterize(text)
-    link_hashtags(strip_tags(text)).html_safe
-  end
-
-  private
-
-  def link_hashtags(text)
-    text.gsub(/#\w+/) { |match| link_to(match, hashtag_path(match[1..-1])) }
+    parts = text.to_s.split(/(#{TextShout::HASHTAG_PATTERN})/)
+    safe_join(parts.map do |part|
+      if TextShout::HASHTAG_PATTERN.match?(part)
+        link_to(part, hashtag_path(part.delete_prefix("#")))
+      else
+        part
+      end
+    end)
   end
 end

@@ -1,10 +1,11 @@
 class Dashboard
-  def initialize(user)
+  def initialize(user, text_shout: TextShout.new)
     @user = user
+    @text_shout = text_shout
   end
 
   def new_text_shout
-    TextShout.new
+    @text_shout
   end
 
   def new_photo_shout

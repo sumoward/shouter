@@ -1,14 +1,16 @@
 class FollowingRelationshipsController < ApplicationController
   def create
-    # current_user.followed_users << target
+    unless current_user.can_follow?(target_user)
+      return redirect_to target_user, alert: "You cannot follow yourself.", status: :see_other
+    end
+
     current_user.follow target_user
-    redirect_to target_user, notice: "Now following #{target_user.username}"
+    redirect_to target_user, notice: "Now following #{target_user.username}", status: :see_other
   end
 
   def destroy
-    # current_user.followed_users.delete target
     current_user.unfollow target_user
-    redirect_to target_user, notice: "No longer following #{target_user.username}"
+    redirect_to target_user, notice: "No longer following #{target_user.username}", status: :see_other
   end
 
   private

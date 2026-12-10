@@ -11,8 +11,8 @@ Rails.application.routes.draw do
 
   resource :session, only: [:new, :create, :destroy]
   resources :users, only: [:index, :new, :create, :show] do
-    post 'follow' => 'follows#create'
-    delete 'unfollow' => 'follows#destroy'
+    post 'follow' => 'following_relationships#create'
+    delete 'unfollow' => 'following_relationships#destroy'
   end
 
   # The priority is based upon order of creation: first created -> highest priority.

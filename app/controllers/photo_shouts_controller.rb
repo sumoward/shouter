@@ -5,7 +5,7 @@ class PhotoShoutsController < ApplicationController
     if @shout.save
       redirect_to dashboard_path
     else
-      flash.alert = "Could not shout"
+      flash.alert = content.errors.full_messages.to_sentence.presence || "Could not shout"
       redirect_to dashboard_path
     end
   end
@@ -13,10 +13,7 @@ class PhotoShoutsController < ApplicationController
   private
 
   def build_content
-    PhotoShout.new(shout_parameters)
-  end
-
-  def shout_parameters
-    params.require(:photo_shout).permit(:image)
+    upload = params.expect(photo_shout: [ :image ])[:image]
+    PhotoShout.new(image: upload.is_a?(ActionDispatch::Http::UploadedFile) ? upload : nil)
   end
 end

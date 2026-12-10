@@ -1,15 +1,13 @@
 <h1>Dashboard!</h1>
 
 <%= form_for @dashboard.new_text_shout do |f| %>
-    <%= f.text_field :body, placeholder: "Say something" %>
+    <%= f.text_field :body, placeholder: "Say something", required: true %>
     <%= f.submit "Shout!" %>
 <% end %>
 
 <%= form_for @dashboard.new_photo_shout do |f| %>
-    <%= f.file_field :image %>
+    <%= f.file_field :image, accept: PhotoShout::IMAGE_TYPES.join(","), required: true %>
     <%= f.submit "Shout!" %>
 <% end %>
 
-<ul>
-  <%= render @dashboard.timeline %>
-</ul>
+<%= render @dashboard.timeline %>

@@ -44,7 +44,7 @@ class SmokeTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "text shout is created and rendered with hashtag links and stripped tags" do
+  test "text shout is created and rendered with hashtag links and escaped tags" do
     sign_in_as users(:alice)
 
     assert_difference [ "Shout.count", "TextShout.count" ], 1 do
@@ -59,6 +59,7 @@ class SmokeTest < ActionDispatch::IntegrationTest
     assert_select "div#shout_#{shout.id}.shout"
     assert_select "a[href=?]", hashtag_path("rails"), text: "#rails"
     assert_select "b", count: 0
+    assert_includes response.body, "&lt;b&gt;bold&lt;/b&gt;"
   end
 
   test "photo shout upload stores the image and its thumbnail" do
@@ -75,6 +76,7 @@ class SmokeTest < ActionDispatch::IntegrationTest
 
     get shout_path(Shout.first)
     assert_response :success
+    assert_select "img[src=?]", photo.image.url(:shout)
   end
 
   test "users index and own profile render" do

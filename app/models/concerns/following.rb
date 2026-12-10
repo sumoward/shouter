@@ -5,7 +5,7 @@ module Following
   included do
     has_many :follows,
              foreign_key: :source_id,
-             class_name: 'Follow'    # also default
+             class_name: "FollowingRelationship"
     has_many :followed_users,
              through: :follows,
              source: :target
@@ -13,7 +13,7 @@ module Following
 
     has_many :reverse_follows,
              foreign_key: :target_id,
-             class_name: 'Follow'
+             class_name: "FollowingRelationship"
     has_many :followers,
              through: :reverse_follows,
              source: :source
@@ -22,19 +22,18 @@ module Following
   end
 
   def follows?(user)
-    followed_users.include?(user)
+    follows.exists?(target: user)
   end
 
   def follow(user)
-    followed_users << user
+    follows.create_or_find_by!(target: user)
   end
 
   def unfollow(user)
-    followed_users.delete(user)
+    follows.where(target: user).delete_all
   end
 
   def can_follow?(user)
     user != self
   end
-
 end

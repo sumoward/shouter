@@ -18,3 +18,5 @@
 
 # Ignore precompiled assets.
 /public/assets
+/config/master.key
+/config/credentials/*.key

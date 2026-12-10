@@ -1,1 +1,1 @@
-<% link_to image_tag(photo_shout.image.url(:shout)), photo_shout.image.url %>
+<%= link_to image_tag(photo_shout.image.url(:shout), alt: "Photo shout"), photo_shout.image.url if photo_shout.image.file? %>

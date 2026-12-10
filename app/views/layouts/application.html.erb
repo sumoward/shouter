@@ -9,8 +9,8 @@
 <body>
 
 <%= link_to 'home', root_path %>
-<%= link_to 'users', users_path %>
 <% if signed_in? %>
+    <%= link_to 'users', users_path %>
     <%= link_to current_user.username, current_user %>
     <%= link_to 'signout', session_path, method: :delete %>
 <% else %>
@@ -29,9 +29,12 @@
     </div>
 <% end %>
 
-<%= form_for(:search, url: search_path, method: :get) do |f| %>
-    <%= f.text_field :q %>
+<% if signed_in? %>
+  <%= form_for(:search, url: search_path, method: :get) do |f| %>
+    <%= f.label :q, "Search shouts" %>
+    <%= f.search_field :q, value: @search&.q %>
     <%= f.submit "Search" %>
+  <% end %>
 <% end %>
 
 <%= yield %>

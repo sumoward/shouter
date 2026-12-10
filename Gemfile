@@ -22,6 +22,7 @@ gem 'tzinfo-data', platforms: %i[windows jruby]
 
 group :development, :test do
   gem 'debug', '1.11.1', platforms: %i[mri windows], require: 'debug/prelude'
+  gem 'rubocop-rails-omakase', require: false
 end
 
 group :development do

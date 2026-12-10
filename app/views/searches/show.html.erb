@@ -1,0 +1,12 @@
+<h1>Search shouts</h1>
+<% if @search.q.blank? %>
+  <p>Enter a word or phrase to search text shouts.</p>
+<% else %>
+  <p>Results for <strong><%= @search.q %></strong></p>
+  <% shouts = @search.shouts %>
+  <% if shouts.any? %>
+    <%= render shouts %>
+  <% else %>
+    <p>No matching shouts.</p>
+  <% end %>
+<% end %>
