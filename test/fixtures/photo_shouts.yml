@@ -1,7 +1,7 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  image: 
-
-two:
-  image: 
+  image_file_name: photo.jpg
+  image_content_type: image/jpeg
+  image_file_size: 1024
+  image_updated_at: <%= Time.current.to_fs(:db) %>

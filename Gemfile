@@ -1,40 +1,29 @@
 source 'https://rubygems.org'
 
-gem 'monban'
-gem 'monban-generators'
+ruby file: '.ruby-version'
 
-gem 'rails', '4.2.6'
-gem 'sqlite3'
-gem 'sass-rails', '~> 5.0'
-gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.1.0'
-gem 'therubyracer', platforms: :ruby
+gem 'rails', '~> 8.1.4'
+gem 'sqlite3', '~> 2.1'
+gem 'puma', '~> 8.1.4'
+
+gem 'sprockets-rails'
 gem 'jquery-rails'
-gem 'turbolinks'
-gem 'jbuilder', '~> 2.0'
-gem 'sdoc', '~> 0.4.0', group: :doc
+gem 'turbolinks', '~> 5.2'
+gem 'jbuilder'
 
-gem 'paperclip', '3.4.0'
+gem 'oath', '~> 1.1'
+gem 'oath-generators'
 
-# Use ActiveModel has_secure_password
-# gem 'bcrypt', '~> 3.1.7'
+# monban was renamed to oath (same API, Oath:: namespace).
+# Paperclip is no longer maintained; kt-paperclip is the maintained drop-in fork.
+gem 'kt-paperclip', '~> 8.0'
 
-# Use Unicorn as the app server
-# gem 'unicorn'
-
-# Use Capistrano for deployment
-# gem 'capistrano-rails', group: :development
+gem 'tzinfo-data', platforms: %i[windows jruby]
 
 group :development, :test do
-  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug'
+  gem 'debug', '1.11.1', platforms: %i[mri windows], require: 'debug/prelude'
 end
 
 group :development do
-  # Access an IRB console on exception pages or by using <%= console %> in views
-  gem 'web-console', '~> 2.0'
-
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring'
+  gem 'web-console', '~> 4.3'
 end
-

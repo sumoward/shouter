@@ -1,2 +1,2 @@
-class TextShout < ActiveRecord::Base
+class TextShout < ApplicationRecord
 end
