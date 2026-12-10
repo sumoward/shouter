@@ -1,6 +1,6 @@
 class FollowingRelationship < ApplicationRecord
-  belongs_to :source, class_name: "User"
-  belongs_to :target, class_name: "User"
+  belongs_to :source, class_name: "User", optional: false
+  belongs_to :target, class_name: "User", optional: false
 
   validate :different_users
 

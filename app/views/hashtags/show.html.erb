@@ -1,2 +1,3 @@
 <h1><%= @search.q %></h1>
-<%= render "shouts/feed", shouts: @search.shouts, empty_message: "No shouts use this hashtag yet." %>
+
+<%= render @search.shouts %>

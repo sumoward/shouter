@@ -1,5 +1,1 @@
-<% if photo_shout.image.attached? %>
-  <%= link_to image_tag(photo_shout_path(shout), alt: "Photo shout by #{shout.user.username}"), photo_shout_path(shout) %>
-<% else %>
-  <p>This photo is unavailable.</p>
-<% end %>
+<%= link_to image_tag(photo_shout.image.url(:shout), alt: "Photo shout"), photo_shout.image.url if photo_shout.image.file? %>

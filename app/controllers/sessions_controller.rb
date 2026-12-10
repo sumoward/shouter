@@ -1,25 +1,32 @@
 class SessionsController < ApplicationController
-  skip_before_action :require_login, only: %i[new create]
+  skip_before_action :require_login, only: [ :new, :create ]
   rate_limit to: 10, within: 3.minutes, only: :create
 
   def new
   end
 
   def create
-    credentials = params.expect(session: %i[email password])
-    user = User.authenticate_by(email: credentials[:email], password: credentials[:password])
+    credentials = session_params
+    user = authenticate_session(credentials) if credentials[:email].present? && credentials[:password].present?
 
     if user
-      sign_in(user)
-      redirect_to dashboard_path
+      start_session(user)
+      redirect_to root_path
     else
       flash.now.alert = "Email or password is incorrect."
-      render :new, status: :unprocessable_content
+      render :new
     end
   end
 
   def destroy
+    sign_out
     reset_session
     redirect_to root_path, status: :see_other
+  end
+
+  private
+
+  def session_params
+    params.expect(session: [ :email, :password ])
   end
 end

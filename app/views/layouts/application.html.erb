@@ -1,33 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shouter</title>
-  <%= stylesheet_link_tag "application" %>
+  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => 'reload' %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track' => 'reload' %>
   <%= csrf_meta_tags %>
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <%= link_to "Home", root_path %>
-    <% if current_user %>
-      <%= link_to "People", users_path %>
-      <%= link_to current_user.username, current_user %>
-      <%= button_to "Sign out", session_path, method: :delete %>
-      <%= form_with scope: :search, url: search_path, method: :get do |form| %>
-        <%= form.label :q, "Search shouts" %>
-        <%= form.search_field :q, value: @search&.q, maxlength: TextShout::MAX_LENGTH %>
-        <%= form.submit "Search" %>
-      <% end %>
-    <% else %>
-      <%= link_to "Sign in", new_session_path %>
-      <%= link_to "Sign up", new_user_path %>
-    <% end %>
-  </nav>
 
-  <% if alert %><p class="alert" role="alert"><%= alert %></p><% end %>
-  <% if notice %><p role="status"><%= notice %></p><% end %>
+<%= link_to 'home', root_path %>
+<% if signed_in? %>
+    <%= link_to 'users', users_path %>
+    <%= link_to current_user.username, current_user %>
+    <%= link_to 'signout', session_path, method: :delete %>
+<% else %>
+    <%= link_to 'login', new_session_path %>
+    <%= link_to 'signup', new_user_path %>
+<% end %>
 
-  <main><%= yield %></main>
+<% if alert %>
+    <div class="alert">
+      <%= alert %>
+    </div>
+<% end %>
+<% if notice %>
+    <div class="notice">
+      <%= notice %>
+    </div>
+<% end %>
+
+<% if signed_in? %>
+  <%= form_for(:search, url: search_path, method: :get) do |f| %>
+    <%= f.label :q, "Search shouts" %>
+    <%= f.search_field :q, value: @search&.q, maxlength: TextShout::MAX_LENGTH %>
+    <%= f.submit "Search" %>
+  <% end %>
+<% end %>
+
+<%= yield %>
+
 </body>
 </html>

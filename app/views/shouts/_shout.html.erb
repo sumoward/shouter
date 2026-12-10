@@ -1,5 +1,7 @@
-<article class="shout" id="<%= dom_id(shout) %>">
-  <%= link_to shout.user.username, shout.user %> shouted
-  <%= link_to "#{time_ago_in_words(shout.created_at)} ago", shout %>
-  <div><%= render partial: shout.content.to_partial_path, object: shout.content, locals: { shout: shout } if shout.content %></div>
-</article>
+<%= content_tag :div, id: dom_id(shout), class: dom_class(shout) do %>
+    <%= link_to shout.user.username, shout.user %>
+    shouted
+    <div>
+    <%= render shout.content %></div>
+    <%= link_to time_ago_in_words(shout.created_at), shout %>
+    <% end %>

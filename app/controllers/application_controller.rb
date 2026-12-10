@@ -1,20 +1,18 @@
 class ApplicationController < ActionController::Base
+  include Oath::ControllerHelpers
+  # Prevent CSRF attacks by raising an exception.
+  # For APIs, you may want to use :null_session instead.
   protect_from_forgery with: :exception
   before_action :require_login
-  helper_method :current_user
 
   private
 
-  def current_user
-    @current_user ||= User.find_by(id: session[:user_id]) if session[:user_id]
-  end
-
   def require_login
-    redirect_to new_session_path, alert: "Sign in to continue." unless current_user
+    redirect_to new_session_path, alert: "Sign in to continue." unless signed_in?
   end
 
-  def sign_in(user)
+  def start_session(user)
     reset_session
-    session[:user_id] = user.id
+    sign_in(user)
   end
 end

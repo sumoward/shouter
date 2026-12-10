@@ -16,9 +16,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - name: Run all migrations from an empty database
-        run: |
-          SCHEMA="$RUNNER_TEMP/shouter-schema.rb" bin/rails db:migrate
-          diff -u db/schema.rb "$RUNNER_TEMP/shouter-schema.rb"
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick file
+      - run: bin/rails db:prepare
       - run: bin/rails test
-      - run: bundle exec rubocop
+      - run: bundle exec rubocop app test

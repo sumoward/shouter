@@ -18,6 +18,6 @@ class Search
     else
       texts.select(:id)
     end
-    Shout.where(content_type: "TextShout", content_id: ids).recent.with_content
+    Shout.where(content_type: "TextShout", content_id: ids).includes(:user, :content)
   end
 end

@@ -1,18 +1,13 @@
-<h1>Dashboard</h1>
+<h1>Dashboard!</h1>
 
-<div class="dashboard-actions">
-  <%= form_with model: @dashboard.new_text_shout do |form| %>
-    <%= form.label :body, "Text shout" %>
-    <%= form.text_field :body, required: true, maxlength: TextShout::MAX_LENGTH %>
-    <%= form.submit "Post text" %>
-  <% end %>
+<%= form_for @dashboard.new_text_shout do |f| %>
+    <%= f.text_field :body, placeholder: "Say something", required: true, maxlength: TextShout::MAX_LENGTH %>
+    <%= f.submit "Shout!" %>
+<% end %>
 
-  <%= form_with model: @dashboard.new_photo_shout do |form| %>
-    <%= form.label :image, "Photo shout (up to 5 MB)" %>
-    <%= form.file_field :image, accept: PhotoShout::CONTENT_TYPES.join(","), required: true %>
-    <%= form.submit "Post photo" %>
-  <% end %>
-</div>
+<%= form_for @dashboard.new_photo_shout do |f| %>
+    <%= f.file_field :image, accept: PhotoShout::IMAGE_TYPES.join(","), required: true %>
+    <%= f.submit "Shout!" %>
+<% end %>
 
-<h2>Your timeline</h2>
-<%= render "shouts/feed", shouts: @dashboard.timeline.shouts, empty_message: "No shouts yet." %>
+<%= render @dashboard.timeline %>

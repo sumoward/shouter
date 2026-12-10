@@ -1,24 +1,28 @@
-<h1>Sign up</h1>
-<%= form_with model: @user do |form| %>
+<%= form_for @user do |form| %>
+
   <% if @user.errors.any? %>
-    <ul role="alert">
-      <% @user.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
+    <%= pluralize(@user.errors.count, "error") %> prevented your account from being created:
+    <ul>
+      <% @user.errors.full_messages.each do |error_message| %>
+        <li><%= error_message %></li>
       <% end %>
     </ul>
   <% end %>
 
-  <div>
-    <%= form.label :username %>
-    <%= form.text_field :username, required: true, maxlength: 80, autocomplete: "username" %>
-  </div>
+    <div>
+      <%= form.label :username %>
+      <%= form.text_field :username %>
+    </div>
+
   <div>
     <%= form.label :email %>
-    <%= form.email_field :email, required: true, autocomplete: "email" %>
+    <%= form.email_field :email, require: true %>
   </div>
   <div>
     <%= form.label :password %>
-    <%= form.password_field :password, required: true, autocomplete: "new-password" %>
+    <%= form.password_field :password, require: true %>
   </div>
-  <%= form.submit "Sign up" %>
+  <div>
+    <%= form.submit "Sign up" %>
+  </div>
 <% end %>

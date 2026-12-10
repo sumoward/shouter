@@ -1,7 +1,7 @@
 class SearchesController < ApplicationController
   def show
-    query = params[:search]
-    term = query.permit(:q)[:q] if query.is_a?(ActionController::Parameters)
-    @search = Search.new(term)
+    search = params[:search]
+    query = search.permit(:q)[:q] if search.is_a?(ActionController::Parameters)
+    @search = Search.new(query)
   end
 end
