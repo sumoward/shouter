@@ -32,7 +32,7 @@
 <% if signed_in? %>
   <%= form_for(:search, url: search_path, method: :get) do |f| %>
     <%= f.label :q, "Search shouts" %>
-    <%= f.search_field :q, value: @search&.q, maxlength: TextShout::MAX_LENGTH %>
+    <%= f.search_field :q, value: @search&.q %>
     <%= f.submit "Search" %>
   <% end %>
 <% end %>

@@ -1,7 +1,7 @@
 <h1>Dashboard!</h1>
 
 <%= form_for @dashboard.new_text_shout do |f| %>
-    <%= f.text_field :body, placeholder: "Say something", required: true, maxlength: TextShout::MAX_LENGTH %>
+    <%= f.text_field :body, placeholder: "Say something", required: true %>
     <%= f.submit "Shout!" %>
 <% end %>
 

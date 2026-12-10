@@ -79,6 +79,21 @@ class ShouterFeaturesTest < ActionDispatch::IntegrationTest
     assert_select "#shout_#{longer.id}", count: 0
   end
 
+  test "shout and search fields accept emoji up to the server character limit" do
+    sign_in_as users(:alice)
+    body = "🎉" * TextShout::MAX_LENGTH
+
+    get dashboard_path
+    assert_select 'input[name="text_shout[body]"]:not([maxlength])'
+    assert_select 'input[name="search[q]"]:not([maxlength])'
+    assert_difference "Shout.count", 1 do
+      post text_shouts_path, params: { text_shout: { body: body } }
+    end
+
+    get search_path, params: { search: { q: body } }
+    assert_select ".shout", text: /#{body}/
+  end
+
   test "a photo with a mismatched file type or oversized file is rejected" do
     sign_in_as users(:alice)
 
