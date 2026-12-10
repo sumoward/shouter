@@ -1,6 +1,18 @@
 require "test_helper"
 
 class ShouterFeaturesTest < ActionDispatch::IntegrationTest
+  test "auth rate limits ignore client-supplied forwarded addresses" do
+    11.times do |index|
+      headers = { "REMOTE_ADDR" => "127.0.0.2", "X-Forwarded-For" => "192.0.2.#{index + 1}" }
+      expected_status = index < 10 ? :success : :too_many_requests
+
+      post session_path, params: { session: { email: "absent@example.org", password: "wrong" } }, headers: headers
+      assert_response expected_status
+      post users_path, params: { user: { username: "", email: "", password: "" } }, headers: headers
+      assert_response expected_status
+    end
+  end
+
   test "private reads and writes require login" do
     [ dashboard_path, users_path, search_path, shout_path(shouts(:one)) ].each do |path|
       get path

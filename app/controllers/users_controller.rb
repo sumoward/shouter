@@ -1,7 +1,7 @@
 
 class UsersController < ApplicationController
   skip_before_action :require_login, only: [ :new, :create ]
-  rate_limit to: 10, within: 3.minutes, only: :create
+  rate_limit to: 10, within: 3.minutes, by: -> { request.remote_addr }, only: :create
 
   def new
     @user = User.new
