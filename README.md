@@ -38,3 +38,14 @@ Development and test generate their own secret key base in `tmp/`. In production
 Production requires HTTPS. For a deployment, precompile assets with `RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bin/rails assets:precompile`. Keep the database and `public/system/` on persistent storage, and cap request bodies at the reverse proxy. Photo shout pages require sign-in, but Paperclip image URLs are public; do not use them to share private images.
 
 Login and signup limits use the address of the direct connection, not a forwarded header. When deploying behind a reverse proxy, configure it to rate-limit individual clients as well.
+
+## Documentation
+
+- [Wiki seed pages](wiki/Home.md) in this repository (to be published to the GitHub wiki)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
